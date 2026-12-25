@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ho Ngoc Thai | Game developer</title>
+<meta name="description" content="Ho Ngoc Thai builds Unity games and the systems behind them: gameplay, player data, rewards, LiveOps and online services. Two games on Google Play.">
+<meta property="og:title" content="Ho Ngoc Thai | Game developer">
+<meta property="og:description" content="Unity games and the systems behind them: gameplay, player data, rewards, LiveOps and online services.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hongocthaigamedev.github.io/">
+<meta property="og:image" content="https://hongocthaigamedev.github.io/assets/hg_1.webp">
+<meta name="theme-color" content="#5a24d6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235a24d6'/><path d='M9 7v18M23 7v18M9 16h14' stroke='%23ffc928' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#games">Skip to games</a>
+<header class="band top">
+  <a class="name" href="#top">Ho Ngoc Thai</a>
+  <nav aria-label="Main">
+    <a href="#games">Games</a><a href="#liveops">LiveOps</a><a href="#work">Code</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="intro">
+    <h1>I build games, and the systems that keep them running</h1>
+    <p>I'm Ho Ngoc Thai, a Unity and C# developer. I work from product spec to store release: gameplay, player data, rewards, LiveOps and online services.</p>
+    <p class="cta"><a class="btn gold" href="#games">See my games</a><a class="btn line" href="https://github.com/HoNgocThaiGameDev">GitHub</a></p>
+  </div>
+  <div class="cabinet">
+    <div class="hud"><span>Level <b id="lv">1</b></span><span class="xp" aria-hidden="true"><i id="xp"></i></span><span>Score <b id="score">0</b></span><span id="hp" aria-label="Health"></span></div>
+    <div class="screen">
+      <canvas id="arena" tabindex="0" aria-label="Mini arena shooter. Move with WASD, arrow keys or by dragging. Shooting is automatic."></canvas>
+      <div id="overlay"><p id="msg">Mini arena</p><button id="play" class="btn gold">Play</button><p id="hint">WASD, arrows or drag to move. Aim is automatic.</p></div>
+      <div id="perks" hidden><p>Level up: pick one</p><div id="perklist"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <h2>Two games live on Google Play</h2>
+
+  <article class="case">
+    <div class="art wide"><img src="assets/hg_1.webp" width="1024" height="500" alt="Hyper Gunner Online key art with its cast of characters"></div>
+    <div class="head"><img src="assets/icon_hg.webp" width="72" height="72" alt=""><div><h3>Hyper Gunner Online</h3><p>Top-down survivor shooter with co-op and PvP</p></div></div>
+    <div class="cols">
+      <div><h4>Product</h4><ul>
+        <li><b>Core loop:</b> clear waves, gain EXP, choose a perk, beat the boss.</li>
+        <li><b>Progression:</b> characters, equipment, map rewards, quests and battle pass.</li>
+        <li><b>Reasons to return:</b> daily and new-player rewards, leaderboard, friends and mailbox.</li>
+        <li><b>Ways to play:</b> PvE maps, co-op and PvP.</li></ul></div>
+      <div><h4>Engineering</h4><ul>
+        <li>One <code>IBackendService</code> contract with offline, Firebase and WebSocket/SQL versions.</li>
+        <li>Lobby and session flow on Photon Fusion 2 Shared Mode.</li>
+        <li>Player saves, purchases, ranking, social features and GM support tools.</li>
+        <li>Pooled runtime effects, with Jenkins and Fastlane in the build stack.</li></ul></div>
+    </div>
+    <div class="strip land">
+      <img loading="lazy" src="assets/hg_5.webp" width="1200" height="538" alt="Combat on a checkered arena floor">
+      <img loading="lazy" src="assets/hg_3.webp" width="1200" height="542" alt="Main lobby with a character in front of planets">
+      <img loading="lazy" src="assets/hg_6.webp" width="1200" height="675" alt="Mode select with co-op and PvP battle cards">
+    </div>
+    <p class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.DefaultCompany.HyperGunner">Google Play</a><a class="btn line" href="https://drive.google.com/file/d/1WqkOJWwkruTGs9fmKhWGQRR6GihPHoU0/view">Watch gameplay</a></p>
+  </article>
+
+  <article class="case split">
+    <div class="phones">
+      <img loading="lazy" src="assets/cc_4.webp" width="524" height="1021" alt="Conveyer Craze board with a green conveyor loop and card queues">
+      <img loading="lazy" src="assets/cc_7.webp" width="521" height="1028" alt="Conveyer Craze shuffle booster tutorial">
+    </div>
+    <div>
+      <div class="head"><img src="assets/icon_cc.webp" width="72" height="72" alt=""><div><h3>Conveyer Craze: Card Sort</h3><p>3D conveyor puzzle for mobile</p></div></div>
+      <h4>Product</h4><ul>
+        <li><b>Core loop:</b> send matching cards onto the belt, fill the boxes, clear the board.</li>
+        <li><b>Tension:</b> the deck has a limit. When it is full, the level is lost.</li>
+        <li><b>Economy:</b> coins pay for shuffle and other helpers, backed by rewarded ads and IAP.</li></ul>
+      <h4>Engineering</h4><ul>
+        <li>Card packs generated per level, with color balancing and box capacity rules.</li>
+        <li>Spline-driven conveyor with spawn-point filtering and box refill logic.</li>
+        <li>Deck-overflow retry flow and saved level and currency state.</li></ul>
+      <p class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.NebulaSoftStudio.ConveyerCrazeCardSortPuzzle">Google Play</a><a class="btn line" href="https://drive.google.com/file/d/13uM9Clp1OSWHNPoUWi7ML1pGx7ZwWjDM/view">Watch gameplay</a></p>
+    </div>
+  </article>
+</section>
+
+<section class="band live" id="liveops">
+  <div class="intro">
+    <h2>A LiveOps event you can try to break</h2>
+    <p>Comeback Bonus rewards players who return after three days away. Change the date and see how the rules react.</p>
+    <ul>
+      <li>Claim on three days in a row to finish.</li>
+      <li>Skip a day and the chain restarts at Day 1.</li>
+      <li>Turn the clock back and claiming locks, but progress stays.</li>
+      <li>After Day 3 the event rests for 14 days.</li>
+    </ul>
+    <p><a href="https://github.com/HoNgocThaiGameDev/comeback-bonus-liveops-test">C# source and NUnit tests</a>. This demo is a JavaScript port of the same rules.</p>
+  </div>
+  <div class="popup">
+    <div class="ribbon">Comeback Bonus</div>
+    <p id="cbdate"></p>
+    <div id="cbdays"></div>
+    <p id="cbmsg" role="status"></p>
+    <button id="cbclaim" class="btn gold">Claim</button>
+    <div class="clock"><button id="cbback" class="btn line">Back 1 day</button><button id="cb1" class="btn line">Next day</button><button id="cb3" class="btn line">Away 3 days</button><button id="cb14" class="btn line">Away 14 days</button></div>
+    <button id="cbreset" class="plain">Start over</button>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <h2>More code to read</h2>
+  <div id="repos">
+    <a href="https://github.com/HoNgocThaiGameDev/HyperGunnerOnline-RealtimeSDK"><h3>Realtime SDK</h3><p>A Go server and Unity C# client for rooms and realtime events, over WebSocket and UDP.</p><span>Go, C#</span></a>
+    <a href="https://github.com/HoNgocThaiGameDev/GameFrameWorkPackage"><h3>GameFrameWorkPackage</h3><p>A reusable Unity base for casual games: save, currency, audio, ads, IAP, quests and daily rewards.</p><span>Unity 6, C#</span></a>
+    <a href="https://github.com/HoNgocThaiGameDev/draw-for-your-kid"><h3>Draw For Your Kid</h3><p>A drawing and coloring app with fill, stamps, undo, zoom and a saved album.</p><span>Unity, C#</span></a>
+    <a href="https://github.com/HoNgocThaiGameDev/SpiritBombTest_HoNgocThai"><h3>Spirit Bomb</h3><p>A vertical space shooter demo with waves, support items, a boss and versioned saves.</p><span>Unity, C#</span></a>
+    <a href="https://github.com/HoNgocThaiGameDev/Piano-Tile-Core-Game-Demo"><h3>Piano Tile</h3><p>A rhythm game core with data-driven songs, object pooling and combo scoring.</p><span>Unity, C#</span></a>
+  </div>
+  <dl>
+    <div><dt>Game</dt><dd>Unity, C#, URP, UGUI, DOTween, UniTask, VContainer</dd></div>
+    <div><dt>Online</dt><dd>Photon Fusion 2, Firebase, WebSocket, Colyseus</dd></div>
+    <div><dt>Backend</dt><dd>.NET, ASP.NET Core, REST APIs, PostgreSQL</dd></div>
+    <div><dt>Release</dt><dd>Unity IAP, AdMob, Google Play Games, Jenkins, Fastlane, NUnit</dd></div>
+  </dl>
+</section>
+
+<section class="band how">
+  <h2>From spec to release</h2>
+  <ol>
+    <li><h3>Clear up the rules</h3><p>Read the spec and settle the unclear cases before writing code.</p></li>
+    <li><h3>Make it tunable</h3><p>Keep rewards, cooldowns and balance values in config, apart from logic.</p></li>
+    <li><h3>Protect progress</h3><p>Version and migrate saves so an update never wipes a player's progress.</p></li>
+    <li><h3>Test the edges</h3><p>First-time users, clock changes, failed rewards and old saves all get tests.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <h2>Building a game? Let's talk</h2>
+  <p>I'm open to game development, game backend and C#/.NET game-service work.</p>
+  <p class="cta"><a class="btn dark" href="https://github.com/HoNgocThaiGameDev">GitHub</a><a class="btn dark" href="https://www.youtube.com/@thai643">YouTube</a></p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
