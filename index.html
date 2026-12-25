@@ -3,145 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ho Ngoc Thai | Game developer</title>
-<meta name="description" content="Ho Ngoc Thai builds Unity games and the systems behind them: gameplay, player data, rewards, LiveOps and online services.">
-<meta property="og:title" content="Ho Ngoc Thai | Game developer">
-<meta property="og:description" content="Unity games and the systems behind them: gameplay, player data, rewards, LiveOps and online services.">
+<title>Ho Ngoc Thai | Game developer and product owner</title>
+<meta name="description" content="Ho Ngoc Thai is a game developer and product owner working on Unity mobile games: gameplay, LiveOps, A/B tests, player data and online services.">
+<meta property="og:title" content="Ho Ngoc Thai | Game developer and product owner">
+<meta property="og:description" content="Ho Ngoc Thai is a game developer and product owner working on Unity mobile games: gameplay, LiveOps, A/B tests, player data and online services.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hongocthaigamedev.github.io/">
-<meta property="og:image" content="https://hongocthaigamedev.github.io/assets/hg_1.webp">
-<meta name="theme-color" content="#5a24d6">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235a24d6'/><path d='M9 7v18M23 7v18M9 16h14' stroke='%23ffc928' stroke-width='5'/></svg>">
+<meta property="og:image" content="https://hongocthaigamedev.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151318">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235a24d6'/><path d='M10 8v16M22 8v16M10 16h12' stroke='white' stroke-width='4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<a class="skip" href="#games">Skip to games</a>
-<header class="band top">
-  <a class="name" href="#top">Ho Ngoc Thai</a>
-  <nav aria-label="Main">
-    <a href="#games">Games</a><a href="#liveops">LiveOps</a><a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="top">
-<section class="band hero">
-  <div class="intro">
-    <h1>I build games, and the systems that keep them running</h1>
-    <p>I'm Ho Ngoc Thai, a Unity and C# developer. I work from product spec to store release: gameplay, player data, rewards, LiveOps and online services.</p>
-    <p class="cta"><a class="btn gold" href="#games">See my games</a><a class="btn line" href="https://github.com/HoNgocThaiGameDev">GitHub</a></p>
-  </div>
-  <div class="cabinet">
-    <div class="hud"><span>Level <b id="lv">1</b></span><span class="xp" aria-hidden="true"><i id="xp"></i></span><span>Score <b id="score">0</b></span><span id="hp" aria-label="Health"></span></div>
-    <div class="screen">
-      <canvas id="arena" tabindex="0" aria-label="Mini arena shooter. Move with WASD, arrow keys or by dragging. Shooting is automatic."></canvas>
-      <div id="overlay"><p id="msg">Mini arena</p><button id="play" class="btn gold">Play</button><p id="hint">WASD, arrows or drag to move. Aim is automatic.</p></div>
-      <div id="perks" hidden><p>Level up: pick one</p><div id="perklist"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band games" id="games">
-  <h2>Games on Google Play</h2>
-
-  <article class="case split">
-    <div>
-      <div class="head"><img src="assets/icon_cf.webp" width="72" height="72" alt=""><div><h3>Colony Flow!</h3><p>Ant colony pixel-art puzzle, published by ABI Games</p></div></div>
-      <p class="big"><b>5M+</b> downloads on Google Play</p>
-      <p>Tap a box to send out its ants. They carry matching blocks back to the nest and clear the picture. There are only five slots, so the order of boxes matters.</p>
-      <h3>My part: the in-game shop</h3>
-      <p class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.abi.colony.flow">Google Play</a></p>
-    </div>
-    <div class="phones ants">
-      <img src="assets/cf_3.webp" width="560" height="996" alt="Colony Flow level with a pixel-art swan and ants carrying blocks">
-      <img src="assets/cf_6.webp" width="560" height="996" alt="Colony Flow level with a pixel-art unicorn">
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="art wide"><img src="assets/hg_1.webp" width="1024" height="500" alt="Hyper Gunner Online key art with its cast of characters"></div>
-    <div class="head"><img src="assets/icon_hg.webp" width="72" height="72" alt=""><div><h3>Hyper Gunner Online</h3><p>Top-down survivor shooter with co-op and PvP</p></div></div>
-    <div class="cols">
-      <div><h4>Product</h4><ul>
-        <li><b>Core loop:</b> clear waves, gain EXP, choose a perk, beat the boss.</li>
-        <li><b>Progression:</b> characters, equipment, map rewards, quests and battle pass.</li>
-        <li><b>Reasons to return:</b> daily and new-player rewards, leaderboard, friends and mailbox.</li>
-        <li><b>Ways to play:</b> PvE maps, co-op and PvP.</li></ul></div>
-      <div><h4>Engineering</h4><ul>
-        <li>One <code>IBackendService</code> contract with offline, Firebase and WebSocket/SQL versions.</li>
-        <li>Lobby and session flow on Photon Fusion 2 Shared Mode.</li>
-        <li>Player saves, purchases, ranking, social features and GM support tools.</li>
-        <li>Pooled runtime effects, with Jenkins and Fastlane in the build stack.</li></ul></div>
-    </div>
-    <div class="strip land">
-      <img loading="lazy" src="assets/hg_5.webp" width="1200" height="538" alt="Combat on a checkered arena floor">
-      <img loading="lazy" src="assets/hg_3.webp" width="1200" height="542" alt="Main lobby with a character in front of planets">
-      <img loading="lazy" src="assets/hg_6.webp" width="1200" height="675" alt="Mode select with co-op and PvP battle cards">
-    </div>
-    <p class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.DefaultCompany.HyperGunner">Google Play</a><a class="btn line" href="https://drive.google.com/file/d/1WqkOJWwkruTGs9fmKhWGQRR6GihPHoU0/view">Watch gameplay</a></p>
-  </article>
-
-  <article class="case split">
-    <div class="phones">
-      <img loading="lazy" src="assets/cc_4.webp" width="524" height="1021" alt="Conveyer Craze board with a green conveyor loop and card queues">
-      <img loading="lazy" src="assets/cc_7.webp" width="521" height="1028" alt="Conveyer Craze shuffle booster tutorial">
-    </div>
-    <div>
-      <div class="head"><img src="assets/icon_cc.webp" width="72" height="72" alt=""><div><h3>Conveyer Craze: Card Sort</h3><p>3D conveyor puzzle for mobile</p></div></div>
-      <h4>Product</h4><ul>
-        <li><b>Core loop:</b> send matching cards onto the belt, fill the boxes, clear the board.</li>
-        <li><b>Tension:</b> the deck has a limit. When it is full, the level is lost.</li>
-        <li><b>Economy:</b> coins pay for shuffle and other helpers, backed by rewarded ads and IAP.</li></ul>
-      <h4>Engineering</h4><ul>
-        <li>Card packs generated per level, with color balancing and box capacity rules.</li>
-        <li>Spline-driven conveyor with spawn-point filtering and box refill logic.</li>
-        <li>Deck-overflow retry flow and saved level and currency state.</li></ul>
-      <p class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.NebulaSoftStudio.ConveyerCrazeCardSortPuzzle">Google Play</a><a class="btn line" href="https://drive.google.com/file/d/13uM9Clp1OSWHNPoUWi7ML1pGx7ZwWjDM/view">Watch gameplay</a></p>
-    </div>
-  </article>
-</section>
-
-<section class="band live" id="liveops">
-  <div class="intro">
-    <h2>A LiveOps event you can try to break</h2>
-    <p>Comeback Bonus rewards players who return after three days away. Change the date and see how the rules react.</p>
-    <ul>
-      <li>Claim on three days in a row to finish.</li>
-      <li>Skip a day and the chain restarts at Day 1.</li>
-      <li>Turn the clock back and claiming locks, but progress stays.</li>
-      <li>After Day 3 the event rests for 14 days.</li>
-    </ul>
-    <p><a href="https://github.com/HoNgocThaiGameDev/comeback-bonus-liveops-test">C# source and NUnit tests</a>. This demo is a JavaScript port of the same rules.</p>
-  </div>
-  <div class="popup">
-    <div class="ribbon">Comeback Bonus</div>
-    <p id="cbdate"></p>
-    <div id="cbdays"></div>
-    <p id="cbmsg" role="status"></p>
-    <button id="cbclaim" class="btn gold">Claim</button>
-    <div class="clock"><button id="cbback" class="btn line">Back 1 day</button><button id="cb1" class="btn line">Next day</button><button id="cb3" class="btn line">Away 3 days</button><button id="cb14" class="btn line">Away 14 days</button></div>
-    <button id="cbreset" class="plain">Start over</button>
-  </div>
-</section>
-
-<section class="band how">
-  <h2>From spec to release</h2>
-  <ol>
-    <li><h3>Clear up the rules</h3><p>Read the spec and settle the unclear cases before writing code.</p></li>
-    <li><h3>Make it tunable</h3><p>Keep rewards, cooldowns and balance values in config, apart from logic.</p></li>
-    <li><h3>Protect progress</h3><p>Version and migrate saves so an update never wipes a player's progress.</p></li>
-    <li><h3>Test the edges</h3><p>First-time users, clock changes, failed rewards and old saves all get tests.</p></li>
-  </ol>
-</section>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="name" href="/">Ho Ngoc Thai</a><nav aria-label="Main"><a href="/" aria-label="Work" data-tip="Work" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.9 3a2.6 2.6 0 0 1-4.4 1L14.5 15h-5l-2 2.4a2.6 2.6 0 0 1-4.4-1l-.9-3A5 5 0 0 1 7 7M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01"/></svg><span>Work</span></a><a href="/research/" aria-label="Research" data-tip="Research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9"/></svg><span>Research</span></a><a href="/about/" aria-label="About" data-tip="About"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>About</span></a><a href="#contact" aria-label="Contact" data-tip="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Contact</span></a></nav></div></header>
+<main id="main">
+<div class="stage"><div class="wrap hero home"><div><h1 class="pop" aria-label="Game developer and product owner"><span aria-hidden="true"><span><u style="--s:0"><i style="--i:0">G</i><i style="--i:1">a</i><i style="--i:2">m</i><i style="--i:3">e</i></u> <u style="--s:4"><i style="--i:4">d</i><i style="--i:5">e</i><i style="--i:6">v</i><i style="--i:7">e</i><i style="--i:8">l</i><i style="--i:9">o</i><i style="--i:10">p</i><i style="--i:11">e</i><i style="--i:12">r</i></u></span><span><u style="--s:13"><i style="--i:13">a</i><i style="--i:14">n</i><i style="--i:15">d</i></u> <u style="--s:16"><i style="--i:16">p</i><i style="--i:17">r</i><i style="--i:18">o</i><i style="--i:19">d</i><i style="--i:20">u</i><i style="--i:21">c</i><i style="--i:22">t</i></u> <u style="--s:23"><i style="--i:23">o</i><i style="--i:24">w</i><i style="--i:25">n</i><i style="--i:26">e</i><i style="--i:27">r</i></u></span></span></h1>
+<p class="skills"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.9 3a2.6 2.6 0 0 1-4.4 1L14.5 15h-5l-2 2.4a2.6 2.6 0 0 1-4.4-1l-.9-3A5 5 0 0 1 7 7M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01"/></svg>Gameplay</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg>LiveOps events</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14L5 7M12 14l7-7M5 12V7h5M14 7h5v5"/></svg>A/B tests</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg>Player data</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01M12 7.5h5M12 16.5h5"/></svg>Online services</span></p></div>
+<div class="cluster"><a href="/games/colony-flow/" style="--i:0" data-tip="Colony Flow!"><img src="/assets/icon_cf.webp" width="128" height="128" alt="Colony Flow!"></a><a href="/games/bird-sort/" style="--i:1" data-tip="Bird Sort: Nest Puzzle"><img src="/assets/icon_bs.webp" width="128" height="128" alt="Bird Sort: Nest Puzzle"></a><a href="/games/hyper-gunner/" style="--i:2" data-tip="Hyper Gunner Online"><img src="/assets/icon_hg.webp" width="128" height="128" alt="Hyper Gunner Online"></a><a href="/games/conveyer-craze/" style="--i:3" data-tip="Conveyer Craze: Card Sort"><img src="/assets/icon_cc.webp" width="128" height="128" alt="Conveyer Craze: Card Sort"></a><a href="/games/cute-animal-slide-rescue/" style="--i:4" data-tip="Cute Animal Slide Rescue"><img src="/assets/icon_ca.webp" width="128" height="128" alt="Cute Animal Slide Rescue"></a></div></div></div>
+<section class="wrap" id="games" aria-label="Games"><div class="grid"><a class="tile peach" href="/games/colony-flow/">
+  <div class="cover peach tall"><img src="/assets/cf_3.webp" alt=""><img src="/assets/cf_6.webp" alt=""></div>
+  <div class="info"><img src="/assets/icon_cf.webp" width="52" height="52" alt="" style="view-transition-name:colony-flow"><div><h3>Colony Flow!</h3><p>Shop and LiveOps content</p></div><span class="num" data-tip="Downloads on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="sr">Downloads: </span>5M+</span></div>
+  <p class="about">A relaxing puzzle where ants carry a pixel-art picture back to the nest, block by block.</p>
+</a><a class="tile leaf" href="/games/bird-sort/">
+  <div class="cover leaf tall"><img src="/assets/bs_1.webp" alt=""><img src="/assets/bs_3.webp" alt=""></div>
+  <div class="info"><img src="/assets/icon_bs.webp" width="52" height="52" alt="" style="view-transition-name:bird-sort"><div><h3>Bird Sort: Nest Puzzle</h3><p>Product owner</p></div><span class="num" data-tip="Downloads on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="sr">Downloads: </span>10K+</span></div>
+  <p class="about">A cozy puzzle where every level is a flock of colorful birds waiting to go home.</p>
+</a><a class="tile night" href="/games/hyper-gunner/">
+  <div class="cover night wide"><img src="/assets/hg_1.webp" alt="" loading=lazy></div>
+  <div class="info"><img src="/assets/icon_hg.webp" width="52" height="52" alt="" style="view-transition-name:hyper-gunner" loading=lazy><div><h3>Hyper Gunner Online</h3><p>Solo project</p></div></div>
+  <p class="about">A top-down shooter with monster waves, boss fights, co-op and PvP.</p>
+</a><a class="tile steel" href="/games/conveyer-craze/">
+  <div class="cover steel tall"><img src="/assets/cc_4.webp" alt="" loading=lazy><img src="/assets/cc_7.webp" alt="" loading=lazy></div>
+  <div class="info"><img src="/assets/icon_cc.webp" width="52" height="52" alt="" style="view-transition-name:conveyer-craze" loading=lazy><div><h3>Conveyer Craze: Card Sort</h3><p>Solo project</p></div></div>
+  <p class="about">A 3D card-sorting puzzle where matching cards ride a conveyor belt into their boxes.</p>
+</a><a class="tile plum" href="/games/cute-animal-slide-rescue/">
+  <div class="cover plum tall"><img src="/assets/ca_3.webp" alt="" loading=lazy><img src="/assets/ca_6.webp" alt="" loading=lazy></div>
+  <div class="info"><img src="/assets/icon_ca.webp" width="52" height="52" alt="" style="view-transition-name:cute-animal-slide-rescue" loading=lazy><div><h3>Cute Animal Slide Rescue</h3><p>Solo project</p></div></div>
+  <p class="about">A sliding puzzle where blocks come together to complete pictures of animals.</p>
+</a></div></section>
+<section class="wrap time" id="timeline" aria-label="Timeline">
+<div class="cols"><div><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg>Experience</h2><ol class="jobs"><li class=now><div><p class="when">Sep 2026 – now</p><h3>Game product owner</h3><p class="at">Lihuhu Publishing Pte. Ltd.</p><p>Working on Bird Sort: Nest Puzzle and its LiveOps events.</p></div><a href="/games/bird-sort/" data-tip="Bird Sort: Nest Puzzle"><img src="/assets/icon_bs.webp" width="60" height="60" alt="Bird Sort: Nest Puzzle" loading="lazy"></a></li><li><div><p class="when">Oct 2025 – Sep 2026</p><h3>Fresher game developer</h3><p class="at">HD Game, a partner studio of OneSoft</p><p>Worked on the Colony Flow! shop and content for some of its LiveOps events.</p></div><a href="/games/colony-flow/" data-tip="Colony Flow!"><img src="/assets/icon_cf.webp" width="60" height="60" alt="Colony Flow!" loading="lazy"></a></li><li><div><p class="when">2023 – Jul 2025</p><h3>Intern game developer</h3><p class="at">Brayang Studio</p></div></li></ol></div><div><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.9 3a2.6 2.6 0 0 1-4.4 1L14.5 15h-5l-2 2.4a2.6 2.6 0 0 1-4.4-1l-.9-3A5 5 0 0 1 7 7M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01"/></svg>Games</h2><ol class="releases"><li><a href="/games/bird-sort/"><img src="/assets/icon_bs.webp" width="48" height="48" alt="" loading="lazy"><span><b>Bird Sort: Nest Puzzle</b><small>Released by Lihuhu Publishing Pte. Ltd.</small></span><time>Oct 2026</time></a></li><li><a href="/games/cute-animal-slide-rescue/"><img src="/assets/icon_ca.webp" width="48" height="48" alt="" loading="lazy"><span><b>Cute Animal Slide Rescue</b><small>Solo project</small></span><time>Jul 2026</time></a></li><li><a href="/games/colony-flow/"><img src="/assets/icon_cf.webp" width="48" height="48" alt="" loading="lazy"><span><b>Colony Flow!</b><small>Released by ABI Games</small></span><time>Jun 2026</time></a></li><li><a href="/games/conveyer-craze/"><img src="/assets/icon_cc.webp" width="48" height="48" alt="" loading="lazy"><span><b>Conveyer Craze: Card Sort</b><small>Solo project</small></span><time>May 2026</time></a></li><li><a href="/games/hyper-gunner/"><img src="/assets/icon_hg.webp" width="48" height="48" alt="" loading="lazy"><span><b>Hyper Gunner Online</b><small>Solo project, last update</small></span><time>Apr 2026</time></a></li></ol></div></div></section>
 </main>
-
-<footer class="band" id="contact">
-  <h2>Building a game? Let's talk</h2>
-  <p>I'm open to game development, game backend and C#/.NET game-service work.</p>
-  <p class="cta"><a class="btn dark" href="https://github.com/HoNgocThaiGameDev">GitHub</a><a class="btn dark" href="https://www.youtube.com/@thai643">YouTube</a></p>
-</footer>
-<script src="main.js"></script>
+<footer id="contact"><div class="wrap">
+  <div class="talk"><div><h2>Let's talk</h2><p>I'm open to game development, product and game backend work.</p></div>
+  <div class="links"><a href="https://github.com/HoNgocThaiGameDev" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://www.youtube.com/@thai643" aria-label="YouTube" data-tip="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4M10 9l5 3-5 3z"/></svg></a><a class="top-link" href="#" aria-label="Back to top" data-tip="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div></div>
+</div></footer>
+<script src="/neurons.js" defer></script>
 </body>
 </html>
