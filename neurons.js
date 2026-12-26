@@ -98,7 +98,7 @@ const glow = (tint, x, y, size, alpha) => { ctx.globalAlpha = alpha; ctx.drawIma
 function fire(n) {
   n.fire = 1;
   const path = n.out[Math.random() * n.out.length | 0];
-  if (path && signals.length < nodes.length * .3) signals.push({ path, at: 0, tint: Math.random() < .5 ? CYAN : color });
+  if (path && signals.length < nodes.length * .12) signals.push({ path, at: 0, tint: Math.random() < .5 ? CYAN : color });
 }
 
 function draw(now, dt) {
@@ -126,7 +126,7 @@ function draw(now, dt) {
     if (n.fire) { ctx.globalAlpha = n.fire * .5; hex(ctx, n.x, n.y, n.r + (1 - n.fire) * 16); ctx.stroke(); }
   }
   for (const s of signals) {
-    s.at += dt * 48; // points per second, 4 px each
+    s.at += dt * 32; // points per second, 4 px each
     const p = s.path.points, head = Math.floor(s.at);
     ctx.strokeStyle = s.tint; ctx.lineWidth = 2;
     for (let k = 0; k < TAIL; k++) {
@@ -134,12 +134,12 @@ function draw(now, dt) {
       if (a && b) { ctx.globalAlpha = .9 * (1 - k / TAIL) ** 2; line(ctx, [a, b]); }
     }
     if (p[head]) { glow(s.tint, ...p[head], 24, .8); ctx.fillStyle = '#fff'; ctx.globalAlpha = .95; disc(ctx, ...p[head], 1.6); }
-    if (!s.hit && head >= p.length) { s.hit = true; if (Math.random() < .75) fire(s.path.to); else s.path.to.fire = 1; }
+    if (!s.hit && head >= p.length) { s.hit = true; if (Math.random() < .6) fire(s.path.to); else s.path.to.fire = 1; }
     if (head - TAIL >= p.length) s.done = true;
   }
   ctx.restore();
   signals = signals.filter(s => !s.done);
-  if (signals.length < nodes.length * .12 && Math.random() < dt * 2) fire(nodes[Math.random() * nodes.length | 0]);
+  if (signals.length < nodes.length * .06 && Math.random() < dt) fire(nodes[Math.random() * nodes.length | 0]);
 }
 
 function loop(ms) {
