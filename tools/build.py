@@ -19,6 +19,7 @@ ICONS = {
     "calendar": "M4 6h16v15H4zM4 10h16M8 3v4M16 3v4", "building": "M5 21V4h9v17M14 9h5v12M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2", "rocket": "M9 15l-3-3c1-5 5-9 14-9 0 9-4 13-9 14zM9 15l-4 4M14.5 9.5h.01M6 12H3l3-4M12 18v3l4-3",
     "briefcase": "M3 8h18v12H3zM9 8V5h6v3M3 13h18", "store": "M6 3.5l14 8.5-14 8.5zM6 3.5l9.5 11.2M6 20.5l9.5-11.2",
     "github": "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22",
+    "linkedin": "M5 10v10M5 5h.01M10.5 20V10M10.5 14.5a4.25 4.25 0 0 1 8.5 0V20",
     "youtube": "M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4M10 9l5 3-5 3z", "film": "M3 5h18v14H3zM10 9l5 3-5 3z",
     "pointer": "M9 11V5a1.8 1.8 0 0 1 3.6 0v5l5 1.2a2 2 0 0 1 1.5 2.3L18 21h-7.5l-5-6.5a1.7 1.7 0 0 1 2.5-2.2zM5 5a6 6 0 0 1 1-2M16 5a6 6 0 0 0-1-2",
     "bug": "M9 7V6a3 3 0 0 1 6 0v1M12 20a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6M12 20v-9M6 13H2M22 13h-4M6.5 9L3 7M17.5 9L21 7M6.5 17L3 19M17.5 17l3.5 2",
@@ -61,7 +62,7 @@ GAMES = [
          publisher="Lihuhu Publishing Pte. Ltd.", downloads="10K+", play=PLAY + "and.lhhpub.bird.sort", icon="icon_bs",
          cover=["bs_1", "bs_3"], shots=["bs_1", "bs_2", "bs_3", "bs_4"], shape="tall",
          lead="A cozy puzzle where every level is a flock of colorful birds waiting to go home.",
-         parts=[("My part", ["I have been a game product owner at Lihuhu Publishing Pte. Ltd. since September 2026.", "I work on LiveOps events."]),
+         parts=[("My part", ["I have been a game product owner at Lihuhu Publishing Pte. Ltd. since September 2026.", "I take features from idea to prototype.", "I work on LiveOps events, A/B tests and remote config."]),
                 ("The game", ["Players tap a bird to send it to a matching nest. Birds with no nest wait in a small holding row.",
                               "New birds go into a photo album with coin rewards."])]),
     dict(slug="hyper-gunner", role_icon="user", loop=[("crosshair","Clear waves"),("star","Gain EXP"),("bolt","Choose a perk"),("skull","Beat the boss")], tech=["Unity 2022.3","C#","URP","Photon Fusion 2","Firebase","VContainer","UniTask","Jenkins","Fastlane"],
@@ -100,11 +101,9 @@ PLAY = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
             ("#ff3a44", "M4 21.4L13 12l3.3 3z"), ("#ffb900", "M16.3 9L13 12l3.3 3 5.2-3z")]) + "</svg>")
 
 # Newest first. Store months come from Google Play, the job dates from Thai.
-JOBS = [("Sep 2026 \u2013 now", "Game product owner", "Lihuhu Publishing Pte. Ltd.", "bird-sort", "Working on Bird Sort: Nest Puzzle and its LiveOps events."),
-        ("Oct 2025 \u2013 Sep 2026", "Fresher game developer", "HD Game, a partner studio of OneSoft", "colony-flow", "Worked on the Colony Flow! shop and content for some of its LiveOps events."),
+JOBS = [("Sep 2026 \u2013 now", "Game product owner", "Lihuhu Publishing Pte. Ltd.", "bird-sort", "Taking Bird Sort features from idea to prototype. LiveOps events, A/B tests and remote config."),
+        ("Oct 2025 \u2013 Sep 2026", "Fresher game developer", "HD Game, a partner studio of OneSoft", "colony-flow", "Colony Flow! shop and content for some LiveOps events."),
         ("2023 \u2013 Jul 2025", "Intern game developer", "Brayang Studio", "", "")]
-RELEASES = [("bird-sort", "Released by Lihuhu Publishing Pte. Ltd."), ("cute-animal-slide-rescue", "Solo project"),
-            ("colony-flow", "Released by ABI Games"), ("conveyer-craze", "Solo project"), ("hyper-gunner", "Solo project, last update")]
 
 def timeline():
     by = {g["slug"]: g for g in GAMES}
@@ -112,10 +111,8 @@ def timeline():
         return f'<img src="/assets/{by[s]["icon"]}.webp" width="{size}" height="{size}" alt="{e(by[s]["name"])}" loading="lazy">'
     jobs = "".join(f'<li{" class=now" if when.endswith("now") else ""}><div><p class="when">{when}</p><h3>{role}</h3><p class="at">{at}</p>{f"<p>{text}</p>" if text else ""}</div>'
                    f'{f"""<a href="/games/{s}/" data-tip="{e(by[s]["name"])}">{icon(s, 60)}</a>""" if s else ""}</li>' for when, role, at, s, text in JOBS)
-    games = "".join(f'<li><a href="/games/{s}/"><img src="/assets/{by[s]["icon"]}.webp" width="48" height="48" alt="" loading="lazy"><span><b>{e(by[s]["name"])}</b><small>{e(note)}</small></span>'
-                    f'<time>{by[s].get("released") or by[s]["updated"]}</time></a></li>' for s, note in RELEASES)
-    return f'''<section class="wrap time" id="timeline" aria-label="Timeline">
-<div class="cols"><div><h2>{svg("briefcase")}Experience</h2><ol class="jobs">{jobs}</ol></div><div><h2>{svg("pad")}Games</h2><ol class="releases">{games}</ol></div></div></section>'''
+    return f'''<section class="wrap time" id="timeline">
+<h2>{svg("briefcase")}Experience</h2><ol class="jobs">{jobs}</ol></section>'''
 
 # From the READMEs of the public repos: topic, pictures, tags, full text, repo.
 RESEARCH = [
@@ -191,7 +188,7 @@ def page(path, title, desc, body, here="", file="index.html"):
 </main>
 <footer id="contact"><div class="wrap">
   <div class="talk"><div><h2>Let's talk</h2><p>I'm open to game development, product and game backend work.</p></div>
-  <div class="links"><a href="https://github.com/HoNgocThaiGameDev" aria-label="GitHub" data-tip="GitHub">{svg("github")}</a><a href="https://www.youtube.com/@thai643" aria-label="YouTube" data-tip="YouTube">{svg("youtube")}</a><a class="top-link" href="#" aria-label="Back to top" data-tip="Back to top">{svg("up")}</a></div></div>
+  <div class="links"><a href="https://www.linkedin.com/in/ngoc-thai-ho-a8a9153b6" aria-label="LinkedIn" data-tip="LinkedIn">{svg("linkedin")}</a><a href="https://github.com/HoNgocThaiGameDev" aria-label="GitHub" data-tip="GitHub">{svg("github")}</a><a href="https://www.youtube.com/@thai643" aria-label="YouTube" data-tip="YouTube">{svg("youtube")}</a><a class="top-link" href="#" aria-label="Back to top" data-tip="Back to top">{svg("up")}</a></div></div>
 </div></footer>
 <script src="/neurons.js" defer></script>
 </body>
@@ -212,11 +209,14 @@ def slider(g):
 
 def tile(g, lazy=True):
     pics = "".join(img(c, lazy=lazy) for c in g["cover"])
-    dl = f'<span class="num" data-tip="Downloads on Google Play">{svg("download")}<span class="sr">Downloads: </span>{g["downloads"]}</span>' if g["downloads"] else ""
+    month = g.get("released")
+    meta = [("download", "Downloads", g["downloads"]), ("calendar" if month else "loop", "Released" if month else "Last update", month or "Updated " + g["updated"])]
+    meta = "".join(f'<span title="{k}">{svg(ic)}{"" if k == "Last update" else f'<span class="sr">{k}: </span>'}{v}</span>' for ic, k, v in meta if v)
     return f'''<a class="tile {g['tone']}" href="/games/{g['slug']}/">
   <div class="cover {g['tone']} {g['shape']}">{pics}</div>
-  <div class="info"><img src="/assets/{g['icon']}.webp" width="52" height="52" alt="" style="view-transition-name:{g['slug']}"{" loading=lazy" if lazy else ""}><div><h3>{e(g['name'])}</h3><p>{e(g["role"])}</p></div>{dl}</div>
+  <div class="info"><img src="/assets/{g['icon']}.webp" width="52" height="52" alt="" style="view-transition-name:{g['slug']}"{" loading=lazy" if lazy else ""}><div><h3>{e(g['name'])}</h3><p>{e(g["role"])}</p></div></div>
   <p class="about">{e(g["lead"])}</p>
+  <p class="meta">{meta}</p>
 </a>'''
 
 def game(i, g):
