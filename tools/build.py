@@ -50,7 +50,7 @@ SOLO = "This is a personal project. I made it on my own."
 
 GAMES = [
     dict(slug="colony-flow", role_icon="bag", loop=[("pointer","Tap a box"),("bug","Ants pick up matching blocks"),("image","The picture is cleared")], tech=[],
-         released="Jun 2026", name="Colony Flow!", role="Shop and LiveOps content", kind="Ant colony puzzle", tone="peach",
+         started="Feb 2026", released="Jun 2026", name="Colony Flow!", role="Shop and LiveOps content", kind="Ant colony puzzle", tone="peach",
          publisher="ABI Games", studio="HD Game", downloads="5M+", play=PLAY + "com.abi.colony.flow", icon="icon_cf",
          cover=["cf_3", "cf_6"], shots=["cf_1", "cf_3", "cf_4", "cf_6"], shape="tall",
          lead="A relaxing puzzle where ants carry a pixel-art picture back to the nest, block by block.",
@@ -58,7 +58,7 @@ GAMES = [
                 ("The game", ["Players tap a box to send out ants of one color. The ants pick up every matching block.",
                               "There are only five slots, so the order of the boxes decides the level."])]),
     dict(slug="bird-sort", role_icon="compass", loop=[("pointer","Tap a bird"),("bird","It flies to a matching nest"),("camera","New birds join the photo album"),("gift","Album rewards")], tech=[],
-         released="Oct 2026", name="Bird Sort: Nest Puzzle", role="Product owner", kind="Bird sorting puzzle", tone="leaf",
+         started="Sep 2026", released="Oct 2026", name="Bird Sort: Nest Puzzle", role="Product owner", kind="Bird sorting puzzle", tone="leaf",
          publisher="Lihuhu Publishing Pte. Ltd.", downloads="10K+", play=PLAY + "and.lhhpub.bird.sort", icon="icon_bs",
          cover=["bs_1", "bs_3"], shots=["bs_1", "bs_2", "bs_3", "bs_4"], shape="tall",
          lead="A cozy puzzle where every level is a flock of colorful birds waiting to go home.",
@@ -66,7 +66,7 @@ GAMES = [
                 ("The game", ["Players tap a bird to send it to a matching nest. Birds with no nest wait in a small holding row.",
                               "New birds go into a photo album with coin rewards."])]),
     dict(slug="hyper-gunner", role_icon="user", loop=[("crosshair","Clear waves"),("star","Gain EXP"),("bolt","Choose a perk"),("skull","Beat the boss")], tech=["Unity 2022.3","C#","URP","Photon Fusion 2","Firebase","VContainer","UniTask","Jenkins","Fastlane"],
-         updated="Apr 2026", name="Hyper Gunner Online", role="Solo project", kind="Top-down survivor shooter", tone="night",
+         started="Sep 2025", updated="Apr 2026", name="Hyper Gunner Online", role="Solo project", kind="Top-down survivor shooter", tone="night",
          publisher=None, downloads=None, play=PLAY + "com.DefaultCompany.HyperGunner", icon="icon_hg",
          video="https://drive.google.com/file/d/1WqkOJWwkruTGs9fmKhWGQRR6GihPHoU0/view",
          cover=["hg_1"], shots=["hg_1", "hg_5", "hg_3", "hg_6"], shape="wide",
@@ -76,7 +76,7 @@ GAMES = [
                 ("Engineering", ["Lobby and sessions run on Photon Fusion 2 Shared Mode.",
                                  "One IBackendService contract has offline, Firebase and WebSocket/SQL versions. It covers saves, purchases, ranking, social features and GM tools."])]),
     dict(slug="conveyer-craze", role_icon="user", loop=[("layers","Pick matching cards"),("loop","They ride the conveyor belt"),("box","Fill every box")], tech=["Unity 2022.3","C#","Unity Splines","DOTween","Google Mobile Ads","Unity IAP"],
-         released="May 2026", name="Conveyer Craze: Card Sort", role="Solo project", kind="3D conveyor puzzle", tone="steel",
+         started="May 2025", released="May 2026", name="Conveyer Craze: Card Sort", role="Solo project", kind="3D conveyor puzzle", tone="steel",
          publisher=None, downloads=None, play=PLAY + "com.NebulaSoftStudio.ConveyerCrazeCardSortPuzzle", icon="icon_cc",
          video="https://drive.google.com/file/d/13uM9Clp1OSWHNPoUWi7ML1pGx7ZwWjDM/view",
          cover=["cc_4", "cc_7"], shots=["cc_4", "cc_5", "cc_7"], shape="tall",
@@ -86,7 +86,7 @@ GAMES = [
                 ("Engineering", ["Card packs are generated per level with color balancing and box capacity rules.",
                                  "The conveyor follows a spline, with spawn-point filtering, box refill and a retry flow when the deck is full."])]),
     dict(slug="cute-animal-slide-rescue", role_icon="user", loop=[("move","Slide the blocks"),("puzzle","Complete the animal picture"),("clock","Beat the timer"),("bolt","Use boosters")], tech=[],
-         released="Jul 2026", name="Cute Animal Slide Rescue", role="Solo project", kind="Sliding picture puzzle", tone="plum",
+         started="Jul 2025", released="Jul 2026", name="Cute Animal Slide Rescue", role="Solo project", kind="Sliding picture puzzle", tone="plum",
          publisher="NebulaSoft Studio", downloads=None, play=PLAY + "com.NebulaSoftStudio.CuteAnimalSlideRescue", icon="icon_ca",
          cover=["ca_3", "ca_6"], shots=["ca_2", "ca_3", "ca_4", "ca_6"], shape="tall",
          lead="A sliding puzzle where blocks come together to complete pictures of animals.",
@@ -100,7 +100,7 @@ PLAY = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
             ("#00a0ff", "M4 2.6v18.8L13 12z"), ("#00c853", "M4 2.6L13 12l3.3-3z"),
             ("#ff3a44", "M4 21.4L13 12l3.3 3z"), ("#ffb900", "M16.3 9L13 12l3.3 3 5.2-3z")]) + "</svg>")
 
-# Newest first. Store months come from Google Play, the job dates from Thai.
+# Newest first. Store months come from Google Play; job dates and the months a game was started come from Thai.
 JOBS = [("Sep 2026 \u2013 now", "Game product owner", "Lihuhu Publishing Pte. Ltd.", "bird-sort", "Taking Bird Sort features from idea to prototype. LiveOps events, A/B tests and remote config."),
         ("Oct 2025 \u2013 Sep 2026", "Fresher game developer", "HD Game, a partner studio of OneSoft", "colony-flow", "Colony Flow! shop and content for some LiveOps events."),
         ("2023 \u2013 Jul 2025", "Intern game developer", "Brayang Studio", "", "")]
@@ -207,11 +207,16 @@ def slider(g):
 <div class="controls" hidden><button class="prev" aria-label="Previous screenshot">{ARROW}</button><div class="dots">{dots}</div><button class="after" aria-label="Next screenshot">{ARROW}</button></div>
 </section>'''
 
+def dates(g):
+    """Icon, label and text: from the month work started to the release or last update."""
+    if g.get("released"):
+        return "calendar", "Started to released", f"{g['started']} \u2013 {g['released']}"
+    return "loop", "Started", f"{g['started']}, updated {g['updated']}"
+
 def tile(g, lazy=True):
     pics = "".join(img(c, lazy=lazy) for c in g["cover"])
-    month = g.get("released")
-    meta = [("download", "Downloads", g["downloads"]), ("calendar" if month else "loop", "Released" if month else "Last update", month or "Updated " + g["updated"])]
-    meta = "".join(f'<span title="{k}">{svg(ic)}{"" if k == "Last update" else f'<span class="sr">{k}: </span>'}{v}</span>' for ic, k, v in meta if v)
+    meta = [("download", "Downloads", g["downloads"]), dates(g)]
+    meta = "".join(f'<span title="{k}">{svg(ic)}<span class="sr">{k}: </span>{v}</span>' for ic, k, v in meta if v)
     return f'''<a class="tile {g['tone']}" href="/games/{g['slug']}/">
   <div class="cover {g['tone']} {g['shape']}">{pics}</div>
   <div class="info"><img src="/assets/{g['icon']}.webp" width="52" height="52" alt="" style="view-transition-name:{g['slug']}"{" loading=lazy" if lazy else ""}><div><h3>{e(g['name'])}</h3><p>{e(g["role"])}</p></div></div>
@@ -222,8 +227,8 @@ def tile(g, lazy=True):
 def game(i, g):
     nxt = GAMES[(i + 1) % len(GAMES)]
     facts = [(g["role_icon"], "My part", g["role"]), ("building", "Studio", g.get("studio")), ("rocket", "Publisher", g["publisher"]), ("download", "Downloads", g["downloads"]),
-             ("calendar", "Released", g.get("released")), ("loop", "Last update", g.get("updated")), ("phone", "Platform", "Android")]
-    dl = "".join(f"<div><dt>{pic(ic, k)}</dt><dd>{e(v)}</dd></div>" for ic, k, v in facts if v)
+             dates(g), ("phone", "Platform", "Android")]
+    dl = "".join(f"<div{' class=when-row' if k.startswith('Started') else ''}><dt>{pic(ic, k)}</dt><dd>{e(v)}</dd></div>" for ic, k, v in facts if v)
     parts = "".join(f"<section><h2>{e(h)}</h2><div>{''.join(f'<p>{e(p)}</p>' for p in ps)}</div></section>" for h, ps in g["parts"])
     if g["tech"]:
         parts += f'<section><h2>Built with</h2><div>{tags(g["tech"])}</div></section>'
